@@ -1,0 +1,4 @@
+{"timestamp": "2026-11-19T15:00:00Z", "type": "session_meta", "payload": {"id": "01a1f000-0000-7000-8000-000000000645", "cwd": "/work/demo", "model": "stub-model", "cli_version": "0.1.0-8bd1a077", "timestamp": "2026-11-19T15:00:00Z", "task_list_id": "01a1f000-0000-7000-8000-000000000645"}}
+{"timestamp": "2026-11-19T15:00:01Z", "type": "message", "payload": {"role": "user", "content": "fix the flaky relay test", "source": "user"}}
+{"timestamp": "2026-11-19T15:00:03Z", "type": "title", "payload": {"title": "Flaky relay test"}}
+{"timestamp": "2026-11-19T15:00:04Z", "type": "message", "payload": {"role": "assistant", "content": "Fixed.", "origin_model": "stub-model"}}

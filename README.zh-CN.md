@@ -10,7 +10,7 @@
 [![CLI version](https://img.shields.io/npm/v/%40obelisk-apps%2Fcli?label=CLI&style=flat-square)](https://www.npmjs.com/package/@obelisk-apps/cli)
 [![license](https://img.shields.io/badge/license-AGPL--3.0-blue.svg?style=flat-square)](LICENSE)
 
-你的 Antigravity、Antigravity CLI、Claude Code、Codex、GitHub Copilot、DeepSeek Harness、Devin、DS Bot、Hermes Agent、Kiro、Kimi Code、OMP、OpenCode、Pi、ZCode 历史会话——agent 快速查询，你浏览它们。
+你的 Antigravity、Antigravity CLI、Claude Code、Codex、GitHub Copilot、DeepSeek Harness、Devin、DS Bot、Hermes Agent、Kiro、Kimi Code、OMP、OpenCode、Pi、ZCode、Zhu 历史会话——agent 快速查询，你浏览它们。
 
 [English](README.md) · **中文**
 
@@ -210,6 +210,7 @@ provider 前缀，不会撞。
 | OpenCode | `~/.local/share/opencode/opencode.db`（或 `$XDG_DATA_HOME/opencode`、`$OPENCODE_DB` 与 channel 库；支持 V1/V2 SQLite，不含早期 JSON 格式） |
 | Pi | `~/.pi/agent/sessions` |
 | ZCode | `~/.zcode/cli/db/db.sqlite` |
+| Zhu | `~/.llms/sessions`（可通过 `settings.json` 的 `providerRoots.zhu` 覆盖） |
 
 如果来源工具能标记哪些历史被覆盖了，Obelisk 会把这些旧记录存成
 inactive——默认查询看不到，支持的查询方法可以用 `includeInactive: true`
@@ -226,6 +227,7 @@ inactive——默认查询看不到，支持的查询方法可以用 `includeIna
 | Devin | 任何存活链都到不了的消息（rewind 掉的轮次、压缩前的历史）记为 inactive |
 | Claude Code | 来源本身不标记 rewind / 当前叶子状态 |
 | Codex | 会话没有分支概念 |
+| Zhu | 压缩保留更早的对话行；来源不标记覆盖状态 |
 
 非默认位置——比如 Pi 的 `--session-dir`、OMP 的自定义目录、DS Bot 的 `providerRoots.dsbot`、OpenCode 数据根目录（显式配置优先于 `$OPENCODE_DB`）、VS Code Insiders 的 `User` 目录——可以在应用的 **Settings** 里手动选。
 

@@ -84,6 +84,7 @@ test('built-in provider registry exposes every source without caller-side branch
     opencode: '/sources/opencode',
     pi: '/sources/pi',
     zcode: '/sources/zcode',
+    zhu: '/sources/zhu',
   });
 
   assert.deepEqual(registry.catalog().map(({ id, name }) => ({ id, name })), [
@@ -104,6 +105,7 @@ test('built-in provider registry exposes every source without caller-side branch
     { id: 'opencode', name: 'OpenCode' },
     { id: 'pi', name: 'Pi' },
     { id: 'zcode', name: 'ZCode' },
+    { id: 'zhu', name: 'Zhu' },
   ]);
   assert.deepEqual(registry.watchTargets(), [
     { kind: 'tree', path: join('/sources/antigravity', 'brain'), fileNames: ['transcript_full.jsonl', 'transcript.jsonl'] },
@@ -144,6 +146,7 @@ test('built-in provider registry exposes every source without caller-side branch
     { kind: 'tree', path: join('/sources/pi') },
     { kind: 'file', path: join('/sources/zcode', 'db', 'db.sqlite') },
     { kind: 'file', path: join('/sources/zcode', 'db', 'db.sqlite-wal') },
+    { kind: 'tree', path: '/sources/zhu' },
   ]);
 });
 

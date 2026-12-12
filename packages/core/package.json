@@ -23,6 +23,7 @@
     "./providers/kiro": "./dist/providers/kiro.js",
     "./providers/omp": "./dist/providers/omp.js",
     "./providers/pi": "./dist/providers/pi.js",
+    "./providers/zhu": "./dist/providers/zhu.js",
     "./providers/registry": "./dist/providers/registry.js",
     "./providers/builtins": "./dist/providers/builtins.js",
     "./providers/types": "./dist/providers/types.js",

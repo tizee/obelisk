@@ -10,7 +10,7 @@
 [![CLI version](https://img.shields.io/npm/v/%40obelisk-apps%2Fcli?label=CLI&style=flat-square)](https://www.npmjs.com/package/@obelisk-apps/cli)
 [![license](https://img.shields.io/badge/license-AGPL--3.0-blue.svg?style=flat-square)](LICENSE)
 
-Past Antigravity, Antigravity CLI, Claude Code, Codex, GitHub Copilot, DeepSeek Harness, Devin, DS Bot, Hermes Agent, Kiro, Kimi Code, OMP, OpenCode, Pi, and ZCode sessions -- queryable by your agent, browsable by you.
+Past Antigravity, Antigravity CLI, Claude Code, Codex, GitHub Copilot, DeepSeek Harness, Devin, DS Bot, Hermes Agent, Kiro, Kimi Code, OMP, OpenCode, Pi, ZCode, and Zhu sessions -- queryable by your agent, browsable by you.
 
 **English** · [中文](README.zh-CN.md)
 
@@ -233,6 +233,7 @@ non-Claude IDs are provider-prefixed so they cannot collide.
 | OpenCode | `~/.local/share/opencode/opencode.db` (or `$XDG_DATA_HOME/opencode`, `$OPENCODE_DB`, channel stores; V1/V2 SQLite, earlier JSON formats are not indexed) |
 | Pi | `~/.pi/agent/sessions` |
 | ZCode | `~/.zcode/cli/db/db.sqlite` |
+| Zhu | `~/.llms/sessions` (override via `providerRoots.zhu` in `settings.json`) |
 
 Where a provider attests superseded history, Obelisk preserves it as inactive
 rows that normal queries omit; supported query helpers can opt in with
@@ -249,6 +250,7 @@ rows that normal queries omit; supported query helpers can opt in with
 | Devin | Messages no live chain reaches (rewound turns, compacted history) are inactive |
 | Claude Code | The source does not attest rewind or current-leaf state |
 | Codex | Sessions have no branching semantics |
+| Zhu | Compaction keeps earlier transcript rows; no supersession signal |
 
 Non-default locations — a Pi `--session-dir`, an OMP custom root, a DS Bot
 directory (`providerRoots.dsbot`), an OpenCode data root (an explicit

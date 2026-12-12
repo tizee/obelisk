@@ -20,6 +20,7 @@ import { createOmpProvider } from './omp.ts';
 import { createOpencodeProvider, type OpencodeDatabaseOpener } from './opencode.ts';
 import { createPiProvider } from './pi.ts';
 import { createZcodeProvider, type ZcodeDatabaseOpener } from './zcode.ts';
+import { createZhuProvider } from './zhu.ts';
 import { createProviderRegistry, type ProviderRegistry } from './registry.ts';
 
 import type { ProviderAdapter } from './types.ts';
@@ -119,5 +120,6 @@ export function createBuiltinProviderRegistry(
     createOpencodeProvider({ rootDir: roots['opencode'], homeDir, openDatabase: openOpencodeDatabase }),
     createPiProvider({ rootDir: roots['pi'], cwd }),
     createZcodeProvider({ rootDir: roots['zcode'], openDatabase: openZcodeDatabase }),
+    createZhuProvider({ rootDir: roots['zhu'], homeDir }),
   ]);
 }

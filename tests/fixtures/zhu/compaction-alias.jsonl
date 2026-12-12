@@ -1,0 +1,8 @@
+{"timestamp": "2026-11-07T12:00:00Z", "type": "session_meta", "payload": {"id": "01a1d000-0000-7000-8000-000000000582", "cwd": "/work/demo", "model": "stub-model", "cli_version": "0.1.0-e28ab34c", "timestamp": "2026-11-07T12:00:00Z", "task_list_id": "01a1d000-0000-7000-8000-000000000582"}}
+{"timestamp": "2026-11-07T12:00:01Z", "type": "message", "payload": {"role": "user", "content": "before the cut", "source": "user"}}
+{"timestamp": "2026-11-07T12:00:02Z", "type": "message", "payload": {"role": "assistant", "content": "old answer", "origin_model": "stub-model"}}
+{"timestamp": "2026-11-07T12:00:03Z", "type": "token_usage", "payload": {"input_tokens": 900, "output_tokens": 20}}
+{"timestamp": "2026-11-07T12:00:04Z", "type": "compaction", "payload": {"summary": "Earlier: one question, one answer.", "model": "stub-model-large", "messages": [{"role": "user", "content": "<summary>Earlier: one question, one answer.</summary>", "source": "compact_digest"}]}}
+{"timestamp": "2026-11-07T12:00:05Z", "type": "alias", "payload": {"alias": "cut demo"}}
+{"timestamp": "2026-11-07T12:00:06Z", "type": "message", "payload": {"role": "user", "content": "what is in this picture", "source": "user", "images": [{"index": 0, "hash": "9f2c0a7d4b1e", "mime_type": "image/png", "size_bytes": 2048, "width": 64, "height": 64}]}}
+{"timestamp": "2026-11-07T12:00:07Z", "type": "message", "payload": {"role": "assistant", "content": "A small test image.", "origin_model": "stub-model-large", "usage": {"input_tokens": 300, "output_tokens": 8, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}}}

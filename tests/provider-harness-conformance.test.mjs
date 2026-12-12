@@ -30,6 +30,7 @@ const CHECKED_IN = {
   opencode: 'opencode-provider.test.mjs',
   pi: 'pi-parse.test.mjs',
   zcode: 'app-zcode-index.test.mjs',
+  zhu: 'zhu-provider.test.mjs',
 };
 
 test('every built-in provider checks its records against the harness contract', () => {

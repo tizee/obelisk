@@ -773,6 +773,7 @@ test('sessions resolves raw provider native ids to canonical ids', () => {
   const rawClaude = '8f39c2a1-7b45-4d83-a029-61e47f903bc2';
   const rawCopilot = '6b8a4d92-0f13-4c67-95ea-2d7419b03f86';
   const rawZcode = 'c72e83f1-594a-426d-b8c0-39f621e745ab';
+  const rawZhu = 'd83f94a2-6a5b-4c7e-9d1a-4b8c6d0e2f31';
   const rawOpencode = '77777777-7777-4777-8777-777777777777';
   const rawHermes = '20260101_120000_aaaaaa';
   const rawAntigravity = '88888888-8888-4888-8888-888888888888';
@@ -794,6 +795,7 @@ test('sessions resolves raw provider native ids to canonical ids', () => {
   const canonicalDsbot = canonicalDeepseekTreeSessionId(rawDsbot, deepseekProjectScope('/Users/me/dsbot'), 'dsbot');
   const canonicalCopilot = copilotSessionId(rawCopilot, '/Users/me/copilot');
   const canonicalZcode = zcodeSessionId('/Users/me/zcode/db/db.sqlite', rawZcode);
+  const canonicalZhu = `zhu:${rawZhu}`;
   const canonicalHermes = hermesSessionId(rawHermes, 'default', '/Users/me/.hermes/state.db');
   const canonicalKiro = kiroSessionId(rawKiro, kiroHeader.workspacePaths[0]);
   const canonicalAntigravityA = codexhostAntigravitySessionId(rawAntigravity, '/Users/me/antigravity-a');
@@ -816,6 +818,7 @@ test('sessions resolves raw provider native ids to canonical ids', () => {
   insertSession.run(rawClaude, 'Claude session', '-Users-me-claude', '/Users/me/claude', '2026-09-18T04:00:00Z', '2026-09-18T05:00:00Z', null, 1, 'claude');
   insertSession.run(canonicalCopilot, 'Copilot session', '-Users-me-copilot', '/Users/me/copilot', '2026-09-18T03:00:00Z', '2026-09-18T04:00:00Z', null, 1, 'copilot');
   insertSession.run(canonicalZcode, 'Zcode session', '-Users-me-zcode', '/Users/me/zcode', '2026-09-18T02:00:00Z', '2026-09-18T03:00:00Z', null, 1, 'zcode');
+  insertSession.run(canonicalZhu, 'Zhu session', '-Users-me-zhu', '/Users/me/zhu', '2026-09-18T02:30:00Z', '2026-09-18T03:30:00Z', null, 1, 'zhu');
   insertSession.run(canonicalHermes, 'Hermes session', '-Users-me-hermes', '/Users/me/hermes', '2026-09-18T01:00:00Z', '2026-09-18T02:00:00Z', null, 1, 'hermes');
   insertSession.run(canonicalKiro, kiroHeader.title, '-workspace-demo', kiroHeader.workspacePaths[0], kiroHeader.createdAt, kiroHeader.lastModifiedAt, null, 1, 'kiro');
   insertSession.run(canonicalDevin, 'Devin session', '-Users-me-devin', '/Users/me/devin', '2026-09-18T00:35:00Z', '2026-09-18T00:40:00Z', null, 1, 'devin');
@@ -856,6 +859,7 @@ test('sessions resolves raw provider native ids to canonical ids', () => {
     opencode: [rawOpencode, [canonicalOpencode]],
     pi: [rawPi, [canonicalPiB, canonicalPiA]],
     zcode: [rawZcode, [canonicalZcode]],
+    zhu: [rawZhu, [canonicalZhu]],
   };
   assert.deepEqual(Object.keys(lookups).sort(), createBuiltinProviderRegistry().catalog().map(provider => provider.id).sort());
   for (const [source, [native, expected]] of Object.entries(lookups)) {
@@ -929,6 +933,7 @@ test('every provider embeds the native session id verbatim in its canonical id',
     copilot: copilotSessionId(native, '/Users/me/obelisk'),
     devin: devinSessionId('/Users/me/.local/share/devin/cli/sessions.db', native),
     zcode: zcodeSessionId('/Users/me/obelisk/db/db.sqlite', native),
+    zhu: `zhu:${native}`,
   };
   assert.deepEqual(Object.keys(canonical).sort(), createBuiltinProviderRegistry().catalog().map(provider => provider.id).sort());
   for (const [source, id] of Object.entries(canonical)) {
